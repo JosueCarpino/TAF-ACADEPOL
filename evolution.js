@@ -19,11 +19,15 @@
   const pretty=(x,d)=>rounded(x)+' '+d.unit;
   function patchPage(){
     try{
-      document.title='TAF ACADEPOL + COP | v9.0 • prova prevista 14/01/2027';
+      document.title='TAF ACADEPOL + COP | v9.1 • Cooper 14/01 e força 21/01/2027';
       const q=s=>document.querySelector(s);
-      const eb=q('.eyebrow');if(eb)eb.textContent='Programa de treinamento • versão 9.0 · prova prevista 14/01/2027';
-      const lead=q('.lead');if(lead)lead.innerHTML='Plano de <strong>6 semanas (07/12/2026 a 14/01/2027)</strong> com metas de margem acima da nota 100 da tabela oficial da ACADEPOL (homens, 20–29 anos). Prova prevista para <strong>quinta-feira, 14/01/2027</strong>, a confirmar. O taper (semanas 5 e 6) só vale com a data confirmada. Veja o <a href="./plano-14-01.html">plano detalhado</a>.';
-      const ban=$('examBanner');if(ban)ban.innerHTML='<strong>Previsão: 14/01/2027 (quinta-feira)</strong>Data a confirmar com a ACADEPOL. Semanas 1–4: construção, com simulado na semana 3; semanas 5–6: taper.';
+      const eb=q('.eyebrow');if(eb)eb.textContent='Programa de treinamento • versão 9.1 · Cooper 14/01 e força 21/01/2027 (previsão)';
+      const lead=q('.lead');if(lead)lead.innerHTML='Plano de <strong>7 semanas (07/12/2026 a 21/01/2027)</strong> com metas de margem acima da nota 100 da tabela oficial da ACADEPOL (homens, 20–29 anos). Provas previstas: <strong>Cooper na quinta 14/01/2027</strong> e <strong>abdominal, flexão e agachamento na quinta 21/01/2027</strong>, a confirmar. O taper (semanas 5 a 7) só vale com as datas confirmadas. Veja o <a href=\"./plano-14-01.html\">plano detalhado</a>.';
+      const ban=$('examBanner');if(ban)ban.innerHTML='<strong>Previsão: Cooper 14/01/2027 e força 21/01/2027 (quintas-feiras)</strong>Datas a confirmar com a ACADEPOL. Semanas 1–4: construção, com calibração em 19/12 e ensaio do Cooper em 02/01; semanas 5–7: taper.';
+      const tabP=q('[data-tab="periodizacao"]');if(tabP)tabP.textContent='7 semanas';
+      const pills=document.querySelectorAll('.pill');pills.forEach(p=>{if(p.textContent.trim().startsWith('TAF final'))p.innerHTML='Provas <strong>14/01 (Cooper) • 21/01 (força) • previsão</strong>'});
+      const ft=q('footer');if(ft)ft.textContent='ACADEPOL + COP · v9.1 · Cooper 14/01 e força 21/01/2027 (previsão) • Dados locais e sincronização opcional com Firebase privado.';
+      Array.from(document.querySelectorAll('h2')).forEach(h=>{const x=h.textContent.trim();if(x.startsWith('Calendário rumo ao TAF'))h.textContent='Calendário rumo às provas · 14/01 e 21/01/2027';if(x.startsWith('Evolução rumo ao TAF'))h.textContent='Evolução rumo às provas de 14/01 e 21/01/2027';});
       const subs={kFlex:'Corte nota 100: 42 · meta de margem: 56',kSquat:'Corte nota 100: 42 · meta de margem: 56',kAbdClass:'Corte nota 100: 40 · meta de margem: 50',kCooper:'Corte nota 100: 2.200 m · meta de margem: 2.500 m'};
       Object.keys(subs).forEach(id=>{const e=$(id);const s=e&&e.parentElement&&e.parentElement.querySelector('.sub');if(s)s.textContent=subs[id];});
     }catch(e){}
