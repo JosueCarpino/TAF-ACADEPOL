@@ -151,5 +151,6 @@
   document.getElementById('examDate')?.addEventListener('change',render);
   document.getElementById('testConfirmed')?.addEventListener('change',render);
   patchPage();setTimeout(patchPage,600);
+  const ps=document.createElement('script');ps.src='./v9-patch.js';document.body.appendChild(ps);
   render();
 })();
