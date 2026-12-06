@@ -1,10 +1,10 @@
 'use strict';
 (function(){
   const defs=[
-    {key:'flex',name:'Flexões',goal:55,ref:42,stretch:60,unit:'reps',color:'#67c7f2'},
-    {key:'abdClass',name:'Abdominais ACADEPOL',goal:50,ref:40,stretch:55,unit:'reps',color:'#9e95ff'},
-    {key:'squat',name:'Agachamentos',goal:70,ref:42,stretch:75,unit:'reps',color:'#61d8ae'},
-    {key:'cooper',name:'Cooper · 12 minutos',goal:2700,ref:2200,stretch:2800,unit:'m',color:'#ffc477'}
+    {key:'flex',name:'Flexões',goal:52,ref:42,stretch:56,unit:'reps',color:'#67c7f2'},
+    {key:'abdClass',name:'Abdominais ACADEPOL',goal:48,ref:40,stretch:52,unit:'reps',color:'#9e95ff'},
+    {key:'squat',name:'Agachamentos',goal:52,ref:42,stretch:56,unit:'reps',color:'#61d8ae'},
+    {key:'cooper',name:'Cooper · 12 minutos',goal:2450,ref:2200,stretch:2550,unit:'m',color:'#ffc477'}
   ];
   const $=id=>document.getElementById(id);
   const escapeHtml=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -17,6 +17,17 @@
   const logs=()=>{try{return(window.TAF_BRIDGE?.getLogs()||[]).filter(x=>x&&validDate(x.date))}catch(e){return[]}};
   const readings=(rows,key)=>rows.map((r,index)=>({date:r.date,value:asNumber(r[key]),index,kind:r.type})).filter(x=>x.value!==null&&x.value>=0).sort((a,b)=>a.date.localeCompare(b.date)||a.index-b.index);
   const pretty=(x,d)=>rounded(x)+' '+d.unit;
+  function patchPage(){
+    try{
+      document.title='TAF ACADEPOL + COP | v9.0 • prova prevista 14/01/2027';
+      const q=s=>document.querySelector(s);
+      const eb=q('.eyebrow');if(eb)eb.textContent='Programa de treinamento • versão 9.0 · prova prevista 14/01/2027';
+      const lead=q('.lead');if(lead)lead.innerHTML='Plano de <strong>6 semanas (07/12/2026 a 14/01/2027)</strong> com metas de margem acima da nota 100 da tabela oficial da ACADEPOL (homens, 20–29 anos). Prova prevista para <strong>quinta-feira, 14/01/2027</strong>, a confirmar. O taper (semanas 5 e 6) só vale com a data confirmada. Veja o <a href="./plano-14-01.html">plano detalhado</a>.';
+      const ban=$('examBanner');if(ban)ban.innerHTML='<strong>Previsão: 14/01/2027 (quinta-feira)</strong>Data a confirmar com a ACADEPOL. Semanas 1–4: construção, com simulado na semana 3; semanas 5–6: taper.';
+      const subs={kFlex:'Corte nota 100: 42 · meta de margem: 52',kSquat:'Corte nota 100: 42 · meta de margem: 52',kAbdClass:'Corte nota 100: 40 · meta de margem: 48',kCooper:'Corte nota 100: 2.200 m · meta de margem: 2.450 m'};
+      Object.keys(subs).forEach(id=>{const e=$(id);const s=e&&e.parentElement&&e.parentElement.querySelector('.sub');if(s)s.textContent=subs[id];});
+    }catch(e){}
+  }
   function progressCard(d,measurements){
     const last=measurements.length?measurements[measurements.length-1]:null;
     const best=measurements.length?measurements.reduce((a,b)=>b.value>a.value?b:a):null;
@@ -120,8 +131,8 @@
       $('evoCountdown').textContent=n>0?n+' dias até '+dateLabel(target):n===0?'TAF confirmado para hoje':'TAF confirmado em '+dateLabel(target)+' (data passada)';
       return;
     }
-    const first=diff('2027-02-01'),last=diff('2027-02-28');
-    $('evoCountdown').textContent=last<0?'A janela prevista de fevereiro/2027 terminou; atualize a data':first>0?'Janela prevista: em '+first+'–'+last+' dias': 'Janela prevista: fevereiro/2027 · data exata não confirmada';
+    const n=diff('2027-01-14');
+    $('evoCountdown').textContent=n>0?'Prova prevista: 14/01/2027 · em '+n+' dias · data a confirmar':n===0?'Prova prevista para hoje · confirme a data':'Data prevista (14/01/2027) passou; atualize a data';
   }
   function render(){
     if(!$('evoGoalGrid')||!window.TAF_BRIDGE)return;
@@ -139,5 +150,6 @@
   document.querySelectorAll('[data-tab="evolucao"]').forEach(n=>n.addEventListener('click',render));
   document.getElementById('examDate')?.addEventListener('change',render);
   document.getElementById('testConfirmed')?.addEventListener('change',render);
+  patchPage();setTimeout(patchPage,600);
   render();
 })();
